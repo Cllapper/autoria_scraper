@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,18 +10,18 @@
 <div class="container">
     <header>
         <h1>AUTO.RIA fragile scraper</h1>
-        <p>Отдельный Flask-фронт, который работает через отдельный backend API.</p>
+        <p>A separate Flask frontend that works with a separate backend API.</p>
     </header>
 
     {% if error %}
     <section class="card error-box">
-        <strong>Ошибка:</strong>
+        <strong>Error:</strong>
         <pre>{{ error }}</pre>
     </section>
     {% endif %}
 
     <section class="card">
-        <h2>Поиск</h2>
+        <h2>Search</h2>
         <form method="post" class="grid-form">
             <input type="hidden" name="action" value="search">
 
@@ -31,19 +31,19 @@
             </label>
             <label>
                 marka_id
-                <input type="number" name="marka_id" value="{{ form_data.marka_id }}" placeholder="например 84">
+                <input type="number" name="marka_id" value="{{ form_data.marka_id }}" placeholder="e.g. 84">
             </label>
             <label>
                 model_id
-                <input type="number" name="model_id" value="{{ form_data.model_id }}" placeholder="например 62188">
+                <input type="number" name="model_id" value="{{ form_data.model_id }}" placeholder="e.g. 62188">
             </label>
             <label>
                 region_id
-                <input type="number" name="region_id" value="{{ form_data.region_id }}" placeholder="например 10">
+                <input type="number" name="region_id" value="{{ form_data.region_id }}" placeholder="e.g. 10">
             </label>
             <label>
                 city_id
-                <input type="number" name="city_id" value="{{ form_data.city_id }}" placeholder="например 10">
+                <input type="number" name="city_id" value="{{ form_data.city_id }}" placeholder="e.g. 10">
             </label>
             <label>
                 year_from
@@ -71,34 +71,34 @@
             </label>
 
             <div class="actions">
-                <button type="submit">Искать</button>
+                <button type="submit">Search</button>
             </div>
         </form>
 
         <div class="hint">
-            <div><strong>Быстрый пример:</strong> category_id=1, marka_id=84, model_id=62188</div>
-            <div>Это хрупкий скрейпинг HTML, поэтому если AUTO.RIA поменяет разметку — парсер надо будет править.</div>
+            <div><strong>Quick example:</strong> category_id=1, marka_id=84, model_id=62188</div>
+            <div>This is fragile HTML scraping, so if AUTO.RIA changes markup, the parser will need updates.</div>
         </div>
     </section>
 
     <section class="card">
-        <h2>Детали объявления</h2>
+        <h2>Listing details</h2>
         <form method="post" class="details-form">
             <input type="hidden" name="action" value="details">
             <label>
-                Полный URL объявления
+                Full listing URL
                 <input type="text" name="details_url" value="{{ form_data.details_url }}" placeholder="https://auto.ria.com/uk/auto_...html">
             </label>
-            <button type="submit">Скачать детали</button>
+            <button type="submit">Fetch details</button>
         </form>
     </section>
 
     {% if results %}
     <section class="card">
-        <h2>Результаты поиска</h2>
+        <h2>Search results</h2>
         <p><strong>query_url:</strong> <a href="{{ results.query_url }}" target="_blank" rel="noopener noreferrer">{{ results.query_url }}</a></p>
-        <p><strong>Всего найдено (если удалось вытащить):</strong> {{ results.total_estimate or 'не удалось определить' }}</p>
-        <p><strong>Карточек распарсено:</strong> {{ results.cars|length }}</p>
+        <p><strong>Total found (if extraction succeeded):</strong> {{ results.total_estimate or 'unable to determine' }}</p>
+        <p><strong>Parsed cards:</strong> {{ results.cars|length }}</p>
     </section>
 
     <section class="results">
@@ -108,28 +108,28 @@
                 {% if car.photo %}
                     <img src="{{ car.photo }}" alt="{{ car.title or 'car' }}">
                 {% else %}
-                    <div class="no-photo">Нет фото</div>
+                    <div class="no-photo">No photo</div>
                 {% endif %}
             </div>
             <div class="content">
-                <h3>{{ car.title or 'Без названия' }}</h3>
+                <h3>{{ car.title or 'Untitled' }}</h3>
                 {% if car.url %}
-                <p><a href="{{ car.url }}" target="_blank" rel="noopener noreferrer">Открыть на AUTO.RIA</a></p>
+                <p><a href="{{ car.url }}" target="_blank" rel="noopener noreferrer">Open on AUTO.RIA</a></p>
                 {% endif %}
                 <div class="price">
-                    {% if car.price_usd %}{{ '{:,}'.format(car.price_usd).replace(',', ' ') }} ${% else %}Цена не указана{% endif %}
-                    {% if car.price_uah %}<span class="muted">• {{ '{:,}'.format(car.price_uah).replace(',', ' ') }} грн</span>{% endif %}
+                    {% if car.price_usd %}{{ '{:,}'.format(car.price_usd).replace(',', ' ') }} ${% else %}Price not specified{% endif %}
+                    {% if car.price_uah %}<span class="muted">• {{ '{:,}'.format(car.price_uah).replace(',', ' ') }} UAH</span>{% endif %}
                 </div>
                 <ul class="meta">
-                    <li><strong>Год:</strong> {{ car.year or '—' }}</li>
-                    <li><strong>Пробег:</strong> {{ car.mileage_km or '—' }}</li>
-                    <li><strong>Локация:</strong> {{ car.location or '—' }}</li>
-                    <li><strong>Топливо:</strong> {{ car.fuel or '—' }}</li>
-                    <li><strong>Объём:</strong> {{ car.engine_volume_l or '—' }}</li>
-                    <li><strong>Коробка:</strong> {{ car.gearbox or '—' }}</li>
-                    <li><strong>Номер:</strong> {{ car.plate or '—' }}</li>
+                    <li><strong>Year:</strong> {{ car.year or '—' }}</li>
+                    <li><strong>Mileage:</strong> {{ car.mileage_km or '—' }}</li>
+                    <li><strong>Location:</strong> {{ car.location or '—' }}</li>
+                    <li><strong>Fuel:</strong> {{ car.fuel or '—' }}</li>
+                    <li><strong>Engine:</strong> {{ car.engine_volume_l or '—' }}</li>
+                    <li><strong>Gearbox:</strong> {{ car.gearbox or '—' }}</li>
+                    <li><strong>Plate:</strong> {{ car.plate or '—' }}</li>
                     <li><strong>VIN:</strong> {{ car.vin or '—' }}</li>
-                    <li><strong>Дата:</strong> {{ car.posted_date or '—' }}</li>
+                    <li><strong>Date:</strong> {{ car.posted_date or '—' }}</li>
                 </ul>
                 {% if car.description %}
                 <p class="desc">{{ car.description }}</p>
@@ -142,15 +142,15 @@
 
     {% if detail %}
     <section class="card">
-        <h2>Детали объявления</h2>
-        <p><strong>Заголовок:</strong> {{ detail.title or '—' }}</p>
+        <h2>Listing details</h2>
+        <p><strong>Title:</strong> {{ detail.title or '—' }}</p>
         <p><strong>URL:</strong> <a href="{{ detail.url }}" target="_blank" rel="noopener noreferrer">{{ detail.url }}</a></p>
-        <p><strong>Цена:</strong> {{ detail.price_usd or '—' }} $ / {{ detail.price_uah or '—' }} грн</p>
-        <p><strong>Локация:</strong> {{ detail.location or '—' }}</p>
-        <p><strong>Номер:</strong> {{ detail.plate or '—' }}</p>
+        <p><strong>Price:</strong> {{ detail.price_usd or '—' }} $ / {{ detail.price_uah or '—' }} UAH</p>
+        <p><strong>Location:</strong> {{ detail.location or '—' }}</p>
+        <p><strong>Plate:</strong> {{ detail.plate or '—' }}</p>
         <p><strong>VIN:</strong> {{ detail.vin or '—' }}</p>
-        <p><strong>Продавец:</strong> {{ detail.seller_name or '—' }}</p>
-        <p><strong>Фото:</strong> {{ detail.photos|length }}</p>
+        <p><strong>Seller:</strong> {{ detail.seller_name or '—' }}</p>
+        <p><strong>Photos:</strong> {{ detail.photos|length }}</p>
         {% if detail.description %}
             <p class="desc">{{ detail.description }}</p>
         {% endif %}

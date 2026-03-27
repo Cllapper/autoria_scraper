@@ -20,6 +20,6 @@ async def search_cars(payload: SearchRequest):
 
 
 @router.get("/car", response_model=CarDetails)
-async def car_details(url: str = Query(..., description="Полный URL объявления AUTO.RIA")):
+async def car_details(url: str = Query(..., description="Full AUTO.RIA listing URL")):
     scraper = AutoRiaScraper()
     return await scraper.get_car_details(url)

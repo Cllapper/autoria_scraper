@@ -1,30 +1,30 @@
 # AUTO.RIA fragile scraper stack
 
-Две отдельные части:
+Two separate parts:
 
-- `backend/` — API на FastAPI, которое **скрейпит HTML** страниц AUTO.RIA
-- `frontend/` — отдельный Flask-фронт, который отправляет запросы в backend API
+- `backend/` — a FastAPI API that **scrapes HTML** pages from AUTO.RIA
+- `frontend/` — a separate Flask frontend that sends requests to the backend API
 
-## Что важно
+## Important
 
-Это **не** официальный Developers API AUTO.RIA.
+This is **not** the official AUTO.RIA Developers API.
 
-Проект специально построен как **хрупкий HTML-скрейпер**:
-- берёт обычную HTML-страницу поиска AUTO.RIA
-- собирает карточки объявлений по HTML/тексту
-- работает, пока текущая разметка сайта не изменится
+The project is intentionally built as a **fragile HTML scraper**:
+- it loads a regular AUTO.RIA search HTML page
+- it extracts listing cards from HTML/text
+- it works until the current site markup changes
 
-То есть это именно тот вариант, который ты просил.
+So this is exactly the variant you asked for.
 
-## Что умеет backend
+## What the backend does
 
 - `GET /api/health`
-- `POST /api/search` — скрейпит поисковую выдачу AUTO.RIA
-- `GET /api/car?url=...` — скрейпит страницу конкретного объявления
+- `POST /api/search` — scrapes AUTO.RIA search results
+- `GET /api/car?url=...` — scrapes a specific listing page
 
-## Поддерживаемые фильтры поиска
+## Supported search filters
 
-Backend собирает URL вида `https://auto.ria.com/uk/search/` и добавляет query-параметры, которые используются на обычных поисковых страницах AUTO.RIA:
+The backend builds URLs like `https://auto.ria.com/uk/search/` and adds query params used on regular AUTO.RIA search pages:
 
 - `categories.main.id`
 - `brand.id[0]`
@@ -38,7 +38,7 @@ Backend собирает URL вида `https://auto.ria.com/uk/search/` и до�
 - `page`
 - `size`
 
-## Запуск backend
+## Run backend
 
 ```bash
 cd backend
@@ -49,11 +49,11 @@ cp .env.example .env
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-Проверка:
+Check:
 
 - `GET http://127.0.0.1:8000/api/health`
 
-## Запуск frontend
+## Run frontend
 
 ```bash
 cd frontend
@@ -64,11 +64,11 @@ cp .env.example .env
 python app.py
 ```
 
-Открыть:
+Open:
 
 - `http://127.0.0.1:5000`
 
-## Пример запроса к backend
+## Example request to backend
 
 ```http
 POST /api/search
@@ -91,17 +91,17 @@ Content-Type: application/json
 }
 ```
 
-## Ограничения
+## Limitations
 
-- Это скрейпер, а не стабильный API-клиент.
-- Если AUTO.RIA поменяет HTML или антибот-защиту, парсер надо будет править.
-- Телефоны продавцов здесь не собираются.
-- Справочники марок/моделей через backend не подтягиваются, поэтому во фронте поля вводятся вручную по ID.
+- This is a scraper, not a stable API client.
+- If AUTO.RIA changes HTML or anti-bot protection, the parser will need updates.
+- Seller phone numbers are not collected.
+- Brand/model dictionaries are not fetched by the backend, so frontend fields are entered manually by ID.
 
-## Что можно улучшить дальше
+## Possible improvements
 
-- добавить Selenium/Playwright fallback
-- добавить кэш
-- добавить автоопределение `marka_id` / `model_id` по названию
-- добавить БД и историю изменений цен
-- завернуть всё в Docker Compose
+- add Selenium/Playwright fallback
+- add cache
+- add automatic `marka_id` / `model_id` detection by name
+- add a database and price change history
+- wrap everything in Docker Compose

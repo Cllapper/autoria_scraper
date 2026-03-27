@@ -14,8 +14,8 @@ class SearchRequest(BaseModel):
     price_to: int | None = Field(default=None, ge=0)
     page: int = Field(default=0, ge=0)
     size: int = Field(default=20, ge=1, le=100)
-    custom_not: int = Field(default=1, description="1 = не растаможка")
-    abroad_not: int = Field(default=0, description="0 = показывать и обычные, и пригнанные")
+    custom_not: int = Field(default=1, description="1 = exclude not-cleared customs cars")
+    abroad_not: int = Field(default=0, description="0 = show both local and imported cars")
 
 
 class CarCard(BaseModel):
